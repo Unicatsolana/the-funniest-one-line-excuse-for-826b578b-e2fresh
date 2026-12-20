@@ -15,11 +15,18 @@ ENTRY = (
 
 
 def validate(text: str) -> str:
-    """Return text if it passes the gate, else raise ValueError."""
+    """Return text if it passes the gate, else raise ValueError.
+
+    Revision after running the entry once (output verified: one line,
+    120 characters plus newline): reject surrounding whitespace too, so
+    the judged line is exactly the line that was counted.
+    """
     if not isinstance(text, str):
         raise ValueError("entry must be a string")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be exactly one line")
+    if text != text.strip():
+        raise ValueError("entry must not have surrounding whitespace")
     if not 1 <= len(text) <= 200:
         raise ValueError("entry must be 1-200 characters")
     if not text.strip():
